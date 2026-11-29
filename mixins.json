@@ -86,9 +86,9 @@
         },
         {
             "name": "coredns",
-            "source": "https://github.com/povilasv/coredns-mixin",
+            "source": "https://github.com/bootc/coredns-mixin",
             "subdir": "",
-            "description": "CoreDNS mixin provides Grafana dashboard and Prometheus Alerts to monitor CoreDNS. The mixin was introduced in [Kubernetes Node Local DNS Cache blogpost](https://povilasv.me/kubernetes-node-local-dns-cache/) to better help users monitor CoreDNS in Kubernetes. Mixin can also be used to monitor standalone CoreDNS instance without any orchestrators.\n"
+            "description": "CoreDNS mixin provides a Grafana dashboard, Prometheus alerts and a runbook to monitor CoreDNS, in Kubernetes or standalone. It continues [povilasv/coredns-mixin](https://github.com/povilasv/coredns-mixin), which was introduced in the [Kubernetes Node Local DNS Cache blogpost](https://povilasv.me/kubernetes-node-local-dns-cache/), and supports the forward plugin metrics of CoreDNS 1.11+.\n"
         },
         {
             "name": "prometheus-operator",
