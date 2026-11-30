@@ -26,8 +26,10 @@ annotations:
   description: 'Kafka lag keeps increasing over the last 15 minutes for consumer group:
     {{$labels.consumergroup}}, topic: {{$labels.topic}}.'
   summary: Kafka lag keeps increasing.
-expr: sum by (job,kafka_cluster, topic, consumergroup) (delta(kafka_consumergroup_uncommitted_offsets{topic!="__consumer_offsets",consumergroup!="",job="integrations/kafka"}[5m]))
-  > 0
+expr: |-
+  sum by (job,kafka_cluster, topic, consumergroup) (delta(
+    kafka_consumergroup_uncommitted_offsets{topic!="__consumer_offsets",consumergroup!="",job="integrations/kafka"}
+  [5m])) > 0
 for: 15m
 keep_firing_for: 10m
 labels:
@@ -42,8 +44,10 @@ annotations:
   description: 'Total kafka lag across all partitions is too high ({{ printf "%.0f"
     $value }}) for consumer group: {{$labels.consumergroup}}, topic: {{$labels.topic}}.'
   summary: Kafka lag is too high.
-expr: sum by (job,kafka_cluster, topic, consumergroup) (kafka_consumergroup_uncommitted_offsets{topic!="__consumer_offsets",consumergroup!="",job="integrations/kafka"})
-  > 100
+expr: |-
+  sum by (job,kafka_cluster, topic, consumergroup) ((
+    kafka_consumergroup_uncommitted_offsets{topic!="__consumer_offsets",consumergroup!="",job="integrations/kafka"}
+  ) != -1) > 100
 for: 15m
 keep_firing_for: 5m
 labels:
@@ -289,7 +293,7 @@ labels:
 alert: KafkaUncleanLeaderElection
 annotations:
   description: |
-    Kafka cluster {{ $labels.kafka_cluster }} has {{ $value }} unclean partition leader elections reported in the last 5 minutes.
+    Kafka cluster {{ $labels.kafka_cluster }} has {{ $value }} unclean partition leader elections reported in the last 10 minutes.
 
     CRITICAL Impact - DATA LOSS RISK:
     Unclean leader election occurs when no in-sync replica (ISR) is available to become the leader, forcing Kafka to elect an out-of-sync replica. This WILL result in data loss for any messages that were committed to the previous leader but not replicated to the new leader. This compromises data durability guarantees and can cause:
@@ -322,7 +326,7 @@ annotations:
 
     This indicates a serious reliability event that requires immediate investigation and remediation to prevent future data loss.
   summary: Kafka has unclean leader elections.
-expr: (sum by (job,kafka_cluster,instance) (kafka_controller_controllerstats_uncleanleaderelectionspersec{job="integrations/kafka"}))
+expr: (sum by (job,kafka_cluster,instance) (increase(kafka_controller_controllerstats_uncleanleaderelectionspersec{job="integrations/kafka"}[10m])))
   != 0
 for: 5m
 keep_firing_for: 5m
