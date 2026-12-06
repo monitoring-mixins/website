@@ -1355,8 +1355,9 @@
             "hide": 0,
             "label": "pod",
             "name": "pod",
-            "query": "label_values(kube_pod_info{job=\"kube-state-metrics\", cluster=\"$cluster\", namespace=\"$namespace\"}, pod)",
+            "query": "query_result(count by (pod) (count_over_time(kube_pod_info{job=\"kube-state-metrics\", cluster=\"$cluster\", namespace=\"$namespace\"}[${__range_s}s])))",
             "refresh": 2,
+            "regex": "/pod=\"([^\"]+)\"/",
             "sort": 1,
             "type": "query"
          },

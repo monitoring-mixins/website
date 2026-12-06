@@ -465,8 +465,9 @@
             "hide": 0,
             "label": "pod",
             "name": "pod",
-            "query": "label_values(container_network_receive_packets_total{cluster=\"$cluster\",namespace=~\"$namespace\"}, pod)",
+            "query": "query_result(count by (pod) (count_over_time(container_network_receive_packets_total{cluster=\"$cluster\",namespace=~\"$namespace\"}[${__range_s}s])))",
             "refresh": 2,
+            "regex": "/pod=\"([^\"]+)\"/",
             "sort": 1,
             "type": "query"
          },
