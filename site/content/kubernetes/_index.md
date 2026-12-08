@@ -1607,7 +1607,7 @@ record: apiserver_request:availability30d
 
 {{< code lang="yaml" >}}
 expr: |
-  sum by (cluster,code,resource) (rate(apiserver_request_total{job="kube-apiserver",verb=~"LIST|GET"}[5m]))
+  sum by (cluster, code, resource) (rate(apiserver_request_total{job="kube-apiserver",verb=~"LIST|GET"}[5m]))
 labels:
   verb: read
 record: code_resource:apiserver_request_total:rate5m
@@ -1617,7 +1617,7 @@ record: code_resource:apiserver_request_total:rate5m
 
 {{< code lang="yaml" >}}
 expr: |
-  sum by (cluster,code,resource) (rate(apiserver_request_total{job="kube-apiserver",verb=~"POST|PUT|PATCH|DELETE"}[5m]))
+  sum by (cluster, code, resource) (rate(apiserver_request_total{job="kube-apiserver",verb=~"POST|PUT|PATCH|DELETE"}[5m]))
 labels:
   verb: write
 record: code_resource:apiserver_request_total:rate5m

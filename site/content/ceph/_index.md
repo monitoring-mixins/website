@@ -1550,7 +1550,7 @@ annotations:
     threshold 100
   summary: Number of image replications are now above 100 on cluster {{ $labels.cluster
     }}
-expr: sum by (cluster, ceph_daemon, namespace) (ceph_rbd_mirror_snapshot_image_snapshots)
+expr: count by (cluster, ceph_daemon, namespace) (ceph_rbd_mirror_snapshot_image_snapshots)
   > 100
 for: 1m
 labels:
