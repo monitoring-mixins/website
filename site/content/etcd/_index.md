@@ -79,7 +79,7 @@ annotations:
     high network latency, or disruptions by other components and should be investigated.'
   summary: etcd cluster has high number of leader changes.
 expr: |
-  increase((max without (instance) (etcd_server_leader_changes_seen_total{job=~".*etcd.*"}) or 0*absent(etcd_server_leader_changes_seen_total{job=~".*etcd.*"}))[15m:1m]) >= 4
+  max without (instance) (increase(etcd_server_leader_changes_seen_total{job=~".*etcd.*"}[15m]) or 0*absent(etcd_server_leader_changes_seen_total{job=~".*etcd.*"})) >= 4
 for: 5m
 labels:
   severity: warning
