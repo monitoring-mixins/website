@@ -88,7 +88,7 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "max by (instance) (\n  probe_success{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_success{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
                "legendFormat": "{{instance}}"
             }
          ],
@@ -139,7 +139,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "count(\n  probe_success{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
+               "expr": "count(\n  probe_success{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -194,7 +194,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "(\n  count(\n    probe_success{\n      cluster=\"$cluster\",\njob=~\"$job\"\n\n\n    } == 1\n  )\n  OR vector(0)\n) /\ncount(\n  probe_success{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
+               "expr": "(\n  count(\n    probe_success{\n      cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n    } == 1\n  )\n  OR vector(0)\n) /\ncount(\n  probe_success{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -245,7 +245,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "count(\n  probe_http_ssl{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n\n  } == 1\n) /\ncount(\n  probe_http_version{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
+               "expr": "count(\n  probe_http_ssl{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n  } == 1\n) /\ncount(\n  probe_http_version{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -292,7 +292,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "avg(\n  probe_duration_seconds{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
+               "expr": "avg(\n  probe_duration_seconds{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -366,7 +366,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "max by (instance) (\n  probe_success{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_success{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -427,7 +427,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "avg_over_time(\n  probe_success{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }[30d]\n)\n",
+               "expr": "avg_over_time(\n  probe_success{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }[30d]\n)\n",
                "instant": true
             }
          ],
@@ -489,7 +489,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "max by (instance) (\n  probe_success{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_success{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": true
             }
          ],
@@ -548,7 +548,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "max by (instance) (\n  probe_http_status_code{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_http_status_code{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": true
             }
          ],
@@ -610,7 +610,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "max by (instance) (\n  probe_http_ssl{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_http_ssl{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": true
             }
          ],
@@ -662,7 +662,7 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "max by (instance,version) (\n  probe_tls_version_info{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance,version) (\n  probe_tls_version_info{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": true,
                "legendFormat": "{{version}}"
             }
@@ -715,7 +715,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "min by (instance) (\n  probe_ssl_earliest_cert_expiry{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  } - time()\n)\n",
+               "expr": "min by (instance) (\n  probe_ssl_earliest_cert_expiry{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  } - time()\n)\n",
                "instant": false
             }
          ],
@@ -777,7 +777,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "max by (instance) (\n  probe_http_redirects{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_http_redirects{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": true
             }
          ],
@@ -824,7 +824,7 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "max by (instance) (\n  probe_http_version{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "max by (instance) (\n  probe_http_version{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": true,
                "legendFormat": "{{version}}"
             }
@@ -877,7 +877,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "avg by (instance) (\n  probe_duration_seconds{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "avg by (instance) (\n  probe_duration_seconds{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -929,7 +929,7 @@
                   "type": "prometheus",
                   "uid": "$datasource"
                },
-               "expr": "avg by (instance) (\n  probe_dns_lookup_time_seconds{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "avg by (instance) (\n  probe_dns_lookup_time_seconds{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "instant": false
             }
          ],
@@ -983,7 +983,7 @@
                   "uid": "$datasource"
                },
                "exemplar": false,
-               "expr": "sum by (instance) (\n  avg by (phase,instance) (\n    probe_http_duration_seconds{\n      cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n    }\n  )\n)\n",
+               "expr": "sum by (instance) (\n  avg by (phase,instance) (\n    probe_http_duration_seconds{\n      cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n    }\n  )\n)\n",
                "legendFormat": "HTTP duration"
             },
             {
@@ -992,7 +992,7 @@
                   "uid": "$datasource"
                },
                "exemplar": false,
-               "expr": "avg by (instance) (\n  probe_duration_seconds{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
+               "expr": "avg by (instance) (\n  probe_duration_seconds{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n)\n",
                "legendFormat": "Total probe duration"
             }
          ],
@@ -1050,7 +1050,7 @@
                   "uid": "$datasource"
                },
                "exemplar": false,
-               "expr": "avg(\n  probe_http_duration_seconds{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n) by (phase)\n",
+               "expr": "avg(\n  probe_http_duration_seconds{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n) by (phase)\n",
                "legendFormat": "{{ phase }}"
             },
             {
@@ -1059,7 +1059,7 @@
                   "uid": "$datasource"
                },
                "exemplar": false,
-               "expr": "avg(\n  probe_icmp_duration_seconds{\n    cluster=\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n) by (phase)\n",
+               "expr": "avg(\n  probe_icmp_duration_seconds{\n    cluster=~\"$cluster\",\njob=~\"$job\"\n\n,\ninstance=~\"$instance\"\n\n  }\n) by (phase)\n",
                "legendFormat": "{{ phase }}"
             }
          ],
@@ -1087,12 +1087,15 @@
             "type": "datasource"
          },
          {
+            "allValue": ".*",
             "datasource": {
                "type": "prometheus",
                "uid": "${datasource}"
             },
             "hide": 2,
+            "includeAll": true,
             "label": "Cluster",
+            "multi": true,
             "name": "cluster",
             "query": "label_values(probe_success{}, cluster)",
             "refresh": 2,
@@ -1108,7 +1111,7 @@
             "label": "Job",
             "multi": true,
             "name": "job",
-            "query": "label_values(probe_success{cluster=\"$cluster\"}, job)",
+            "query": "label_values(probe_success{cluster=~\"$cluster\"}, job)",
             "refresh": 2,
             "sort": 1,
             "type": "query"
@@ -1122,7 +1125,7 @@
             "label": "Instance",
             "multi": false,
             "name": "instance",
-            "query": "label_values(probe_success{cluster=\"$cluster\", job=~\"$job\"}, instance)",
+            "query": "label_values(probe_success{cluster=~\"$cluster\", job=~\"$job\"}, instance)",
             "refresh": 2,
             "sort": 1,
             "type": "query"
