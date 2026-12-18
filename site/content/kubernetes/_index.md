@@ -1042,7 +1042,17 @@ annotations:
   summary: The kubernetes apiserver has terminated {{ $value | humanizePercentage
     }} of its incoming requests.
 expr: |
-  sum by(cluster) (rate(apiserver_request_terminations_total{job="kube-apiserver"}[10m])) / ( sum by(cluster) (rate(apiserver_request_total{job="kube-apiserver"}[10m])) + sum by(cluster) (rate(apiserver_request_terminations_total{job="kube-apiserver"}[10m])) ) > 0.20
+  sum by(cluster) (rate(apiserver_request_terminations_total{job="kube-apiserver"}[10m]))
+  /
+  (
+    sum by(cluster) (rate(apiserver_request_total{job="kube-apiserver"}[10m]))
+    +
+    (
+      sum by(cluster) (rate(apiserver_request_terminations_total{job="kube-apiserver",code!="429"}[10m]))
+      or on(cluster)
+      0 * sum by(cluster) (rate(apiserver_request_total{job="kube-apiserver"}[10m]))
+    )
+  ) > 0.20
 for: 5m
 labels:
   severity: warning
@@ -1204,8 +1214,8 @@ annotations:
 expr: |
   histogram_quantile(0.99,
     sum by (cluster, instance, le) (
-      topk by (cluster, instance, le, operation_type) (1,
-        rate(kubelet_pod_worker_duration_seconds_bucket{job="kubelet"}[5m])
+      topk by (cluster, instance, le) (1,
+        rate(kubelet_pod_start_sli_duration_seconds_bucket{job="kubelet"}[5m])
       )
     )
   )
