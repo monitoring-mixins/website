@@ -28,7 +28,7 @@ annotations:
     of 200ms. '
   summary: There is a high level of read latency within the node.
 expr: |
-  sum(cassandra_table_readlatency_seconds_sum{}) by (instance) / sum(cassandra_table_readlatency_seconds_count{}) by (instance) * 1000 > 200
+  sum(rate(cassandra_table_readlatency_seconds_sum{}[5m])) by (instance) / sum(rate(cassandra_table_readlatency_seconds_count{}[5m])) by (instance) * 1000 > 200
 for: 5m
 labels:
   severity: critical
@@ -44,7 +44,7 @@ annotations:
     of 200ms. '
   summary: There is a high level of write latency within the node.
 expr: |
-  sum(cassandra_keyspace_writelatency_seconds_sum{}) by (instance) / sum(cassandra_keyspace_writelatency_seconds_count{}) by (instance) * 1000 > 200
+  sum(rate(cassandra_keyspace_writelatency_seconds_sum{}[5m])) by (instance) / sum(rate(cassandra_keyspace_writelatency_seconds_count{}[5m])) by (instance) * 1000 > 200
 for: 5m
 labels:
   severity: critical
@@ -106,7 +106,7 @@ annotations:
   summary: Unavailable exceptions have been encountered while performing writes in
     this cluster.
 expr: |
-  sum  without (cassandra_cluster) (cassandra_clientrequest_unavailables_count{clientrequest="Write"}) > 1
+  sum without (cassandra_cluster) (increase(cassandra_clientrequest_unavailables_count{clientrequest="Write"}[5m])) > 1
 for: 5m
 labels:
   severity: critical
