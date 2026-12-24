@@ -188,7 +188,7 @@
          },
          "gridPos": {
             "h": 7,
-            "w": 24,
+            "w": 12,
             "x": 0,
             "y": 7
          },
@@ -230,6 +230,58 @@
          "fieldConfig": {
             "defaults": {
                "custom": {
+                  "axisSoftMin": 0,
+                  "fillOpacity": 10,
+                  "showPoints": "never",
+                  "spanNulls": true
+               },
+               "unit": "short"
+            }
+         },
+         "gridPos": {
+            "h": 7,
+            "w": 12,
+            "x": 12,
+            "y": 7
+         },
+         "id": 3,
+         "interval": "$interval",
+         "options": {
+            "legend": {
+               "asTable": true,
+               "calcs": [
+                  "lastNotNull"
+               ],
+               "displayMode": "table",
+               "placement": "right",
+               "showLegend": true
+            },
+            "tooltip": {
+               "mode": "single"
+            }
+         },
+         "pluginVersion": "v11.1.0",
+         "targets": [
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "sum(max by (cluster, namespace, pod, container)(container_threads{job=\"cadvisor\", cluster=\"$cluster\", namespace=\"$namespace\", pod=\"$pod\", container!=\"\"})) by (container)",
+               "legendFormat": "__auto"
+            }
+         ],
+         "title": "Threads",
+         "type": "timeseries"
+      },
+      {
+         "datasource": {
+            "type": "datasource",
+            "uid": "-- Mixed --"
+         },
+         "fieldConfig": {
+            "defaults": {
+               "custom": {
                   "fillOpacity": 10,
                   "showPoints": "never",
                   "spanNulls": true
@@ -243,7 +295,7 @@
             "x": 0,
             "y": 14
          },
-         "id": 3,
+         "id": 4,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -302,7 +354,7 @@
             "x": 0,
             "y": 21
          },
-         "id": 4,
+         "id": 5,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -361,7 +413,7 @@
             "x": 0,
             "y": 28
          },
-         "id": 5,
+         "id": 6,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -426,7 +478,7 @@
             "x": 0,
             "y": 35
          },
-         "id": 6,
+         "id": 7,
          "pluginVersion": "v11.1.0",
          "targets": [
             {
@@ -594,7 +646,7 @@
             "x": 0,
             "y": 42
          },
-         "id": 7,
+         "id": 8,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -670,7 +722,7 @@
             "x": 0,
             "y": 49
          },
-         "id": 8,
+         "id": 9,
          "pluginVersion": "v11.1.0",
          "targets": [
             {
@@ -825,7 +877,7 @@
             "x": 0,
             "y": 56
          },
-         "id": 9,
+         "id": 10,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -876,7 +928,7 @@
             "x": 12,
             "y": 56
          },
-         "id": 10,
+         "id": 11,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -927,7 +979,7 @@
             "x": 0,
             "y": 63
          },
-         "id": 11,
+         "id": 12,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -978,7 +1030,7 @@
             "x": 12,
             "y": 63
          },
-         "id": 12,
+         "id": 13,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1029,7 +1081,7 @@
             "x": 0,
             "y": 70
          },
-         "id": 13,
+         "id": 14,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1080,7 +1132,7 @@
             "x": 12,
             "y": 70
          },
-         "id": 14,
+         "id": 15,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1131,7 +1183,7 @@
             "x": 0,
             "y": 77
          },
-         "id": 15,
+         "id": 16,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1190,7 +1242,7 @@
             "x": 12,
             "y": 77
          },
-         "id": 16,
+         "id": 17,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1249,7 +1301,7 @@
             "x": 0,
             "y": 84
          },
-         "id": 17,
+         "id": 18,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1300,7 +1352,7 @@
             "x": 12,
             "y": 84
          },
-         "id": 18,
+         "id": 19,
          "interval": "$interval",
          "options": {
             "legend": {
@@ -1369,7 +1421,7 @@
             "x": 0,
             "y": 91
          },
-         "id": 19,
+         "id": 20,
          "pluginVersion": "v11.1.0",
          "targets": [
             {

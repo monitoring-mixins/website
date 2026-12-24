@@ -211,7 +211,7 @@ annotations:
     issues or load imbalances.'
   summary: PostgreSQL replication lagging more than 1 hour.
 expr: |
-  (pg_replication_lag{} > 3600) and on (job, instance, server) (pg_replication_is_replica{} == 1)
+  (pg_replication_lag_seconds{} > 3600) and on (job, instance, server) (pg_replication_is_replica{} == 1)
 for: 5m
 labels:
   severity: warning
@@ -292,6 +292,10 @@ annotations:
 expr: |
   rate(pg_stat_bgwriter_checkpoints_timed_total{}[5m]) /
   (rate(pg_stat_bgwriter_checkpoints_timed_total{}[5m]) + rate(pg_stat_bgwriter_checkpoints_req_total{}[5m]))
+  < 0.5
+  or
+  rate(pg_stat_checkpointer_num_timed_total{}[5m]) /
+  (rate(pg_stat_checkpointer_num_timed_total{}[5m]) + rate(pg_stat_checkpointer_num_requested_total{}[5m]))
   < 0.5
 for: 5m
 labels:
