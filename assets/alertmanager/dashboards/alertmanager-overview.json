@@ -56,7 +56,6 @@
                   "uid": "$datasource"
                },
                "expr": "sum(alertmanager_alerts{job=~\"$job\"}) by (job,instance)",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}}"
             }
          ],
@@ -105,7 +104,6 @@
                   "uid": "$datasource"
                },
                "expr": "sum(rate(alertmanager_alerts_received_total{job=~\"$job\"}[$__rate_interval])) by (job,instance)",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} Received"
             },
             {
@@ -114,7 +112,6 @@
                   "uid": "$datasource"
                },
                "expr": "sum(rate(alertmanager_alerts_invalid_total{job=~\"$job\"}[$__rate_interval])) by (job,instance)",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} Invalid"
             }
          ],
@@ -177,7 +174,6 @@
                   "uid": "$datasource"
                },
                "expr": "sum(rate(alertmanager_notifications_total{job=~\"$job\", integration=\"$integration\"}[$__rate_interval])) by (integration,job,instance)",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} Total"
             },
             {
@@ -186,7 +182,6 @@
                   "uid": "$datasource"
                },
                "expr": "sum(rate(alertmanager_notifications_failed_total{job=~\"$job\", integration=\"$integration\"}[$__rate_interval])) by (integration,job,instance)",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} Failed"
             }
          ],
@@ -236,7 +231,6 @@
                   "uid": "$datasource"
                },
                "expr": "histogram_quantile(0.99,\n  sum(rate(alertmanager_notification_latency_seconds_bucket{job=~\"$job\", integration=\"$integration\"}[$__rate_interval])) by (le,job,instance)\n)\n",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} 99th Percentile"
             },
             {
@@ -245,7 +239,6 @@
                   "uid": "$datasource"
                },
                "expr": "histogram_quantile(0.50,\n  sum(rate(alertmanager_notification_latency_seconds_bucket{job=~\"$job\", integration=\"$integration\"}[$__rate_interval])) by (le,job,instance)\n)\n",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} Median"
             },
             {
@@ -254,7 +247,6 @@
                   "uid": "$datasource"
                },
                "expr": "sum(rate(alertmanager_notification_latency_seconds_sum{job=~\"$job\", integration=\"$integration\"}[$__rate_interval])) by (job,instance)\n/\nsum(rate(alertmanager_notification_latency_seconds_count{job=~\"$job\", integration=\"$integration\"}[$__rate_interval])) by (job,instance)\n",
-               "intervalFactor": 2,
                "legendFormat": "{{instance}} Average"
             }
          ],
@@ -275,7 +267,7 @@
                "value": "Prometheus"
             },
             "hide": 0,
-            "label": "Data Source",
+            "label": "Data source",
             "name": "datasource",
             "query": "prometheus",
             "type": "datasource"
