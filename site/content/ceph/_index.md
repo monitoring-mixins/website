@@ -446,13 +446,23 @@ labels:
 alert: CephPGImbalance
 annotations:
   description: OSD {{ $labels.ceph_daemon }} on {{ $labels.hostname }} deviates by
-    more than 30% from average PG count.
+    more than 30% from the average PG count per byte of OSD capacity in the device
+    class {{ $labels.device_class }}.
   summary: PGs are not balanced across OSDs on cluster {{ $labels.cluster }}
 expr: |
   abs(
-    ((ceph_osd_numpg > 0) - on (cluster,job) group_left avg(ceph_osd_numpg > 0) by (cluster,job)) /
-    on (job) group_left avg(ceph_osd_numpg > 0) by (job)
-  ) * on (cluster,ceph_daemon) group_left(hostname) ceph_osd_metadata > 0.30
+    (
+      (ceph_osd_numpg > 0)
+      / on (cluster,ceph_daemon) group_left() max by (cluster,ceph_daemon) (ceph_osd_stat_bytes > 0)
+      * on (cluster,ceph_daemon) group_left(hostname, device_class) max by (cluster,ceph_daemon, hostname, device_class) (ceph_osd_metadata)
+    )
+    / on (cluster,device_class) group_left avg(
+        (ceph_osd_numpg > 0)
+        / on (cluster,ceph_daemon) group_left() max by (cluster,ceph_daemon) (ceph_osd_stat_bytes > 0)
+        * on (cluster,ceph_daemon) group_left(device_class) max by (cluster,ceph_daemon, device_class) (ceph_osd_metadata)
+      ) by (cluster,device_class)
+    - 1
+  ) > 0.30
 for: 5m
 labels:
   oid: 1.3.6.1.4.1.50495.1.2.1.4.5
@@ -1984,6 +1994,7 @@ Following dashboards are generated from mixins and hosted on github:
 
 
 - [ceph-cluster-advanced](https://github.com/monitoring-mixins/website/blob/master/assets/ceph/dashboards/ceph-cluster-advanced.json)
+- [ceph-cluster](https://github.com/monitoring-mixins/website/blob/master/assets/ceph/dashboards/ceph-cluster.json)
 - [ceph-nvmeof-performance](https://github.com/monitoring-mixins/website/blob/master/assets/ceph/dashboards/ceph-nvmeof-performance.json)
 - [ceph-nvmeof](https://github.com/monitoring-mixins/website/blob/master/assets/ceph/dashboards/ceph-nvmeof.json)
 - [cephfsdashboard](https://github.com/monitoring-mixins/website/blob/master/assets/ceph/dashboards/cephfsdashboard.json)

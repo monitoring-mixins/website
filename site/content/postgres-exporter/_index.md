@@ -83,14 +83,12 @@ labels:
 {{< code lang="yaml" >}}
 alert: PostgreSQLSlowQueries
 annotations:
-  description: 'PostgreSQL high number of slow queries {{ $labels.cluster }} for database
-    {{ $labels.datname }} with a value of {{ $value }} '
-  summary: PostgreSQL high number of slow queries.
+  description: 'PostgreSQL transaction for database {{ $labels.datname }} on {{ $labels.instance
+    }} has been open for over 2 minutes (current maximum: {{ $value }}s).'
+  summary: PostgreSQL transaction older than 2 minutes.
 expr: |
-  avg by (datname, job, instance, server) (
-    rate (
-      pg_stat_activity_max_tx_duration{datname!~"template.*", }[2m]
-    )
+  max by (datname, job, instance, server) (
+    pg_stat_activity_max_tx_duration{datname!~"template.*", backend_type!="autovacuum worker", }
   ) > 2 * 60
 for: 2m
 labels:
